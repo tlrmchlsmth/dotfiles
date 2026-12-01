@@ -296,16 +296,11 @@ case "$DISTRO" in
 esac
 
 #==========================================================================================
-print_header "Installing ty (Python language server)"
+print_header "Installing ty with uv"
 #==========================================================================================
 
-if command -v uv >/dev/null 2>&1; then
-    uv tool install ty@latest 2>/dev/null || uv tool upgrade ty 2>/dev/null || true
-elif command -v pipx >/dev/null 2>&1; then
-    pipx install ty 2>/dev/null || pipx upgrade ty 2>/dev/null || true
-else
-    echo "Warning: uv and pipx not found. Install ty manually: uv tool install ty" >&2
-fi
+TARGET_BIN_DIR="$TARGET_BIN_DIR" bash "$DOTFILES_DIR/scripts/install-ty.sh" ||
+    echo "Warning: ty installation failed. Retry with bash scripts/install-ty.sh." >&2
 
 #==========================================================================================
 print_header "Installing pynvim Python package"
