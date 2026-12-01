@@ -40,6 +40,7 @@ jobs:
           fzf --version
           starship --version
           zsh --version
+          ty --version
           kcfg --help
           alias kctx
           alias kns
@@ -90,6 +91,7 @@ jobs:
           fzf --version
           starship --version
           zsh --version
+          ty --version
           kcfg --help
           alias kctx
           alias kns

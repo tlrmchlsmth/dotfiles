@@ -14,6 +14,9 @@ git clone https://github.com/tlrmchlsmth/dotfiles.git ~/.dotfiles && cd ~/.dotfi
 bash install.sh [-g GITHUB_TOKEN] [-h HUGGINGFACE_TOKEN]
 ```
 
+The installer sets up `uv` if needed and uses it to put `ty` in `~/.local/bin`.
+To install or update just `ty`, run `bash scripts/install-ty.sh`.
+
 ## What's Included
 
 - **Neovim** — Lua config with lazy.nvim, LSP, fzf-lua, gruvbox
