@@ -451,6 +451,11 @@ find "$CONFIG_SOURCE_PARENT_DIR" -mindepth 1 -maxdepth 1 -print0 | while IFS= re
     item_basename=$(basename "$source_item_abspath")
     target_item_abspath="$CONFIG_TARGET_PARENT_DIR/$item_basename"
 
+    if [ "$item_basename" = rex ] && { [ -e "$target_item_abspath" ] || [ -L "$target_item_abspath" ]; }; then
+        echo "  Keeping existing Rex configuration at $target_item_abspath"
+        continue
+    fi
+
     echo "  Symlinking: $source_item_abspath -> $target_item_abspath"
     rm -rf "$target_item_abspath" 2>/dev/null || true
     ln -sfn "$source_item_abspath" "$target_item_abspath"
